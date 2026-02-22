@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7 ELEVEN FITNESS | The Elite Standard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;900&family=Anton&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--primary:#ff1f1f;
+--bg:#0a0a0a;
+--surface:#121212;
+--text:#fff;
+--border:rgba(255,255,255,0.1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+
+body{
+background:var(--bg);
+color:var(--text);
+font-family:'Montserrat',sans-serif;
+}
+
+/* HEADER */
+header{
+position:fixed;
+top:0;width:100%;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:linear-gradient(to bottom,rgba(0,0,0,.8),transparent);
+backdrop-filter:blur(6px);
+z-index:1000;
+}
+
+.logo{
+font-family:'Anton';
+font-size:2rem;
+letter-spacing:2px;
+}
+.logo span{color:var(--primary)}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:30px;
+font-size:.75rem;
+font-weight:700;
+letter-spacing:2px;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+padding:0 8%;
+background:
+linear-gradient(to right,#000 25%,transparent),
+url('https://images.unsplash.com/photo-1593079831268-3381b0db4a77?q=80&w=2070&auto=format&fit=crop');
+background-size:cover;
+background-position:center;
+}
+
+.hero h1{
+font-family:'Anton';
+font-size:clamp(4rem,12vw,8rem);
+line-height:.9;
+margin-bottom:20px;
+}
+
+.hero p{
+color:#bbb;
+border-left:3px solid var(--primary);
+padding-left:20px;
+letter-spacing:2px;
+margin-bottom:35px;
+text-transform:uppercase;
+}
+
+.cta-group{display:flex;gap:20px}
+
+.btn-filled{
+background:var(--primary);
+color:white;
+padding:18px 40px;
+font-weight:900;
+text-decoration:none;
+text-transform:uppercase;
+transition:.3s;
+}
+
+.btn-outline{
+border:2px solid white;
+color:white;
+padding:16px 40px;
+font-weight:900;
+text-decoration:none;
+text-transform:uppercase;
+transition:.3s;
+}
+
+.btn-filled:hover,.btn-outline:hover{
+transform:translateY(-3px);
+filter:brightness(1.2);
+}
+
+/* STATS */
+.stats{
+display:flex;
+justify-content:space-around;
+padding:60px 8%;
+background:var(--surface);
+border-bottom:1px solid var(--border);
+}
+
+.stat-item h2{
+font-family:'Anton';
+font-size:3rem;
+color:var(--primary);
+}
+.stat-item p{
+font-size:.75rem;
+letter-spacing:2px;
+color:#888;
+}
+
+/* EXPERIENCE */
+.experience{padding:100px 8%}
+
+.section-tag{
+color:var(--primary);
+font-weight:900;
+font-size:.8rem;
+letter-spacing:3px;
+}
+
+.experience-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+margin-top:40px;
+align-items:center;
+}
+
+.exp-img{
+height:500px;
+background:url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop');
+background-size:cover;
+position:relative;
+}
+
+.exp-img::after{
+content:'';
+position:absolute;
+top:20px;left:20px;
+width:100%;height:100%;
+border:2px solid var(--primary);
+z-index:-1;
+}
+
+/* PRICING */
+.pricing{
+padding:120px 8%;
+background:#050505;
+}
+
+.price-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.price-card{
+background:var(--surface);
+padding:60px 40px;
+border-top:5px solid transparent;
+transition:.4s;
+}
+
+.price-card:hover{
+border-top-color:var(--primary);
+background:#1a1a1a;
+transform:translateY(-6px);
+}
+
+.price-card h3{
+font-family:'Anton';
+font-size:2rem;
+margin-bottom:10px;
+}
+
+.amount{
+font-size:2.8rem;
+font-weight:900;
+margin-bottom:10px;
+}
+
+.invest{
+color:#888;
+font-size:.75rem;
+letter-spacing:2px;
+margin-bottom:30px;
+}
+
+.price-card ul{
+list-style:none;
+margin-bottom:40px;
+}
+
+.price-card li{
+margin-bottom:12px;
+color:#aaa;
+}
+
+/* DISCLAIMER */
+.disclaimer{
+text-align:center;
+font-size:.75rem;
+color:#777;
+margin-top:30px;
+letter-spacing:1px;
+}
+
+/* GUEST PASS */
+.guest-pass{
+padding:120px 8%;
+background:var(--surface);
+text-align:center;
+}
+
+.guest-pass h2{
+font-family:'Anton';
+font-size:3.5rem;
+margin-bottom:20px;
+}
+
+.guest-pass p{
+color:#bbb;
+letter-spacing:2px;
+margin-bottom:40px;
+}
+
+.guest-form{
+max-width:500px;
+margin:auto;
+display:flex;
+gap:15px;
+}
+
+.guest-form input{
+flex:1;
+padding:18px;
+background:#000;
+border:1px solid var(--border);
+color:white;
+font-size:.9rem;
+}
+
+.guest-form button{
+background:var(--primary);
+border:none;
+padding:18px 30px;
+font-weight:900;
+text-transform:uppercase;
+cursor:pointer;
+transition:.3s;
+}
+
+.guest-form button:hover{
+filter:brightness(1.2);
+}
+
+/* FINAL CTA */
+.final-cta{
+padding:120px 8%;
+text-align:center;
+background:
+linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),
+url('https://images.unsplash.com/photo-1558611848-73f7eb4001a1?q=80&w=2070&auto=format&fit=crop');
+background-size:cover;
+}
+
+.final-cta h2{
+font-family:'Anton';
+font-size:4rem;
+margin-bottom:20px;
+}
+
+.final-cta p{
+color:#bbb;
+letter-spacing:2px;
+margin-bottom:40px;
+}
+
+@media(max-width:768px){
+.experience-grid{grid-template-columns:1fr}
+.stats{flex-direction:column;gap:30px;text-align:center}
+.guest-form{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">7<span>ELEVEN</span> FITNESS</div>
+    <nav>
+        <a href="#about">ABOUT</a>
+        <a href="#programs">PROGRAMS</a> <a href="#plans">MEMBERSHIPS</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="reveal">
+        <h1>FORGE YOUR<br>LEGACY</h1>
+        <p>Elite Equipment. Disciplined Coaching.<br>Measurable Results.</p>
+        <div class="cta-group">
+            <a href="https://wa.me/9059262808" class="btn-filled">Book Free Trial</a>
+            <a href="#plans" class="btn-outline">View Memberships</a>
+        </div>
+    </div>
+</section>
+
+<div class="stats" id="stats">
+    <div class="stat-item"><h2 data-target="24">0</h2><p>HOURS ACCESS</p></div>
+    <div class="stat-item"><h2 data-target="500">0</h2><p>ELITE MACHINES</p></div>
+    <div class="stat-item"><h2 data-target="20">0</h2><p>PRO COACHES</p></div>
+    <div class="stat-item"><h2 data-target="100">0</h2><p>RESULTS FOCUS</p></div>
+</div>
+
+<section class="experience" id="programs" style="background: #000;">
+    <div style="text-align: center; margin-bottom: 50px;">
+        <span class="section-tag">OUR DISCIPLINES</span>
+        <h2 style="font-family:'Anton'; font-size: 3rem; margin-top: 10px;">TRAIN WITH PURPOSE</h2>
+    </div>
+    <div class="price-grid"> <div class="price-card" style="padding: 30px; border: 1px solid var(--border);">
+            <h3 style="font-size: 1.5rem;">BODYBUILDING</h3>
+            <p style="color: #888; margin-top: 10px;">Hypertrophy focused training with premium plate-loaded equipment.</p>
+        </div>
+        <div class="price-card" style="padding: 30px; border: 1px solid var(--border);">
+            <h3 style="font-size: 1.5rem;">POWERLIFTING</h3>
+            <p style="color: #888; margin-top: 10px;">Competition grade racks and calibrated plates for the serious lifter.</p>
+        </div>
+        <div class="price-card" style="padding: 30px; border: 1px solid var(--border);">
+            <h3 style="font-size: 1.5rem;">FAT LOSS / HIIT</h3>
+            <p style="color: #888; margin-top: 10px;">High-intensity metabolic conditioning to shred fat fast.</p>
+        </div>
+    </div>
+</section>
+
+<section class="pricing" id="plans">
+    <div style="text-align: center; margin-bottom: 60px;">
+        <span class="section-tag">PRICING PLANS</span>
+        <h2 style="font-family:'Anton'; font-size: 3rem; margin-top: 10px;">CHOOSE YOUR LEVEL</h2>
+    </div>
+    <div class="price-grid">
+        <div class="price-card">
+            <h3>BASIC</h3>
+            <div class="amount">1500</div>
+            <p class="invest">PER MONTH</p>
+            <ul>
+                <li>✓ 24/7 Gym Access</li>
+                <li>✓ Standard Locker Room</li>
+                <li>✓ Free Guest Pass (1/mo)</li>
+            </ul>
+            <a href="https://wa.me/9059262808" class="btn-outline">Join Basic</a>
+        </div>
+        <div class="price-card" style="border-top-color: var(--primary); background: #1a1a1a;">
+            <h3 style="color: var(--primary);">ELITE</h3>
+            <div class="amount">2000</div>
+            <p class="invest">PER MONTH</p>
+            <ul>
+                <li>✓ All Basic Features</li>
+                <li>✓ Personal Training (2/mo)</li>
+                <li>✓ Nutrition Planning</li>
+                <li>✓ Sauna & Recovery Zone</li>
+            </ul>
+            <a href="https://wa.me/9059262808" class="btn-filled">Join Elite</a>
+        </div>
+        <div class="price-card">
+            <h3>PRO</h3>
+            <div class="amount">3000</div>
+            <p class="invest">PER MONTH</p>
+            <ul>
+                <li>✓ All Elite Features</li>
+                <li>✓ Unlimited PT Sessions</li>
+                <li>✓ 7 Eleven Fitness Apparel</li>
+            </ul>
+            <a href="https://wa.me/9059262808" class="btn-outline">Join Pro</a>
+        </div>
+    </div>
+</section>
+
+<section class="experience" id="about">
+    <div class="experience-grid">
+        <div class="exp-img"></div>
+        <div class="reveal">
+            <span class="section-tag">THE STANDARD</span>
+            <h2 style="font-family:'Anton'; font-size: 3.5rem; margin: 20px 0;">NO EXCUSES.<br>JUST RESULTS.</h2>
+            <p style="color: #888; line-height: 1.8; margin-bottom: 30px;">
+                At 7 Eleven Fitness, we don't just provide equipment; we provide the environment necessary for total physical transformation. Our elite coaches and world-class facility are designed for those who take their training seriously.
+            </p>
+            <a href="#plans" class="btn-filled">Explore Facilities</a>
+        </div>
+    </div>
+</section>
+
+<section class="pricing" style="background: var(--surface);">
+    <div style="text-align: center; margin-bottom: 50px;">
+        <span class="section-tag">SUCCESS STORIES</span>
+        <h2 style="font-family:'Anton'; font-size: 3rem; margin-top: 10px;">PROVEN RESULTS</h2>
+    </div>
+    <div class="price-grid">
+        <div style="padding: 20px; border-left: 2px solid var(--primary);">
+            <p style="font-style: italic; color: #ccc;">"The best equipment in the city. The atmosphere here pushes you to your limits every single day."</p>
+            <h4 style="margin-top: 15px; color: var(--primary);">- ARJUN S.</h4>
+        </div>
+        <div style="padding: 20px; border-left: 2px solid var(--primary);">
+            <p style="font-style: italic; color: #ccc;">"Lost 12kg in 3 months thanks to the Elite coaching staff. 7 Eleven is more than just a gym."</p>
+            <h4 style="margin-top: 15px; color: var(--primary);">- PRIYA M.</h4>
+        </div>
+    </div>
+</section>
+
+<section class="guest-pass">
+    <h2>CLAIM YOUR 1-DAY GUEST PASS</h2>
+    <p>Experience the standard before committing.</p>
+    <form class="guest-form" onsubmit="event.preventDefault(); sendPass();">
+        <input type="email" id="email" placeholder="Enter your email" required>
+        <button type="submit">Send Pass</button>
+    </form>
+</section>
+
+<section class="final-cta" id="contact">
+    <h2>READY TO TRAIN DIFFERENT?</h2>
+    <p>Your strongest version starts here.</p>
+    <a href="https://wa.me/9059262808" class="btn-filled">Start Your Journey</a>
+</section>
+
+<footer style="padding: 40px 8%; text-align: center; border-top: 1px solid var(--border); font-size: 0.8rem; color: #555;">
+    © 2024 7 ELEVEN FITNESS. ALL RIGHTS RESERVED.
+</footer>
+
+<script>
+// COUNT UP ANIMATION
+const counters = document.querySelectorAll('[data-target]');
+let started = false;
+
+function startCount(){
+    counters.forEach(counter=>{
+        let target = +counter.dataset.target;
+        let count = 0;
+        let increment = target / 100;
+
+        let update = () => {
+            count += increment;
+            if(count < target){
+                counter.innerText = Math.ceil(count);
+                requestAnimationFrame(update);
+            }else{
+                counter.innerText = target + (target===24 ? '/7' : '+');
+            }
+        };
+        update();
+    });
+}
+
+// REVEAL ON SCROLL ANIMATION
+const reveal = () => {
+    const reveals = document.querySelectorAll('.reveal');
+    reveals.forEach(el => {
+        let windowHeight = window.innerHeight;
+        let revealTop = el.getBoundingClientRect().top;
+        if (revealTop < windowHeight - 150) {
+            el.style.opacity = "1";
+            el.style.transform = "translateY(0)";
+        }
+    });
+};
+
+// INITIAL STYLES FOR REVEAL
+document.querySelectorAll('.reveal').forEach(el => {
+    el.style.opacity = "0";
+    el.style.transform = "translateY(30px)";
+    el.style.transition = "all 0.8s ease-out";
+});
+
+window.addEventListener('scroll', ()=>{
+    reveal();
+    const stats = document.getElementById('stats');
+    if(stats && !started && window.scrollY + window.innerHeight > stats.offsetTop){
+        startCount();
+        started = true;
+    }
+});
+
+function sendPass(){
+    const email = document.getElementById('email').value;
+    alert("Pass sent to " + email + "! Please check your inbox.");
+    window.location.href = `mailto:${email}?subject=Your 1-Day Guest Pass | 7 ELEVEN FITNESS&body=Show this email at the front desk for your free trial!`;
+}
+</script>
+
+</body>
+</html>
